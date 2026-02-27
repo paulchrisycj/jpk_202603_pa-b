@@ -72,7 +72,7 @@ app.get("/cardio-warmups", (req, res) => {
   }
 
   if (sort === "name") {
-    results.sort((a, b) => a.name.localeCompare(b.name));
+    results.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
   } else if (sort === "duration") {
     results.sort((a, b) => b.duration - a.duration);
   }
